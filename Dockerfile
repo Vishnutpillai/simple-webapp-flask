@@ -1,10 +1,21 @@
-FROM ubuntu
 
-RUN apt-get update
-RUN apt-get install -y python3-flask
+# Use official Python base image
+FROM python:3.11-slim
 
-COPY app.py /opt/app.py
+# Set working directory
+WORKDIR /app
 
-ENV FLASK_APP=/opt/app.py
+# Copy dependency file
+COPY requirements.txt .
 
-ENTRYPOINT ["flask", "run", "--host=0.0.0.0"]
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
+COPY . .
+
+# Expose Flask port
+EXPOSE 5000
+
+# Start Flask application
+CMD ["python", "app.py"]
